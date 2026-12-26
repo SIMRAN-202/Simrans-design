@@ -54,6 +54,30 @@ li b{display:block;font:italic 500 max(16px,5cqw)/1.2 'Playfair Display',Didot,s
 header p{margin-right:9cqw}
 .name strong{font:400 13cqw/1 'Mrs Saint Delafield',cursive!important;padding-right:2cqw}
 @media(prefers-reduced-motion:reduce){.branch>path,.bl{animation:none}}
+@media not all and (min-width:700px) and (min-aspect-ratio:1/1){
+.mag{--w:max(min(330px,100vw - 42px),min(560px,100vw - 42px,(100vh - 40px)*.6));width:var(--w);min-width:0;padding:calc(var(--w)*.06) calc(var(--w)*.07) calc(var(--w)*.06) calc(var(--w)*.1)}
+}
+@media (min-width:700px) and (min-aspect-ratio:1/1){
+main{padding:20px 40px}
+.mag{--w:min(1150px,100vw - 80px,(100vh - 48px)*1.55);width:var(--w);min-width:0;display:grid;grid-template-columns:calc(var(--w)*.44) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:calc(var(--w)*.05);padding:calc(var(--w)*.04) calc(var(--w)*.05) calc(var(--w)*.04) calc(var(--w)*.06)}
+.mag>img{grid-column:1;grid-row:1/4}
+header,.name,.mag ul{grid-column:2}
+header{grid-row:1;align-self:start;margin:0}
+h1{font-size:10cqw}
+header p{font-size:max(11px,1.3cqw);margin-right:8cqw}
+.name{grid-row:2;align-self:center;padding:0 0 2cqw}
+.name strong{font-size:8.5cqw!important}
+.name span{font-size:max(12px,1.6cqw)}
+.mag ul{grid-row:3;align-self:end;font-size:max(11px,1.35cqw);padding-top:2cqw;padding-bottom:3cqw}
+li{padding:0 .8cqw}li b{font-size:max(15px,2.5cqw)}
+.coil{left:-2cqw;width:5cqw;top:2cqw;bottom:2cqw}
+.coil i{height:1.8cqw}
+.branch{width:11cqw;right:-3cqw;top:-2cqw}
+.peel{--p:5.5cqw}.peel.open{--p:42cqw}
+.say{right:2.5cqw;bottom:2.5cqw}
+.say p{font-size:max(16px,2.8cqw)}
+.say a{font-size:max(11px,1.35cqw)}
+}
 </style></head><body><main>
 <article class="mag">
 <div class="coil" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -79,8 +103,8 @@ function set(o){p.classList.remove('drag');p.style.removeProperty('--p');p.class
 p.addEventListener('click',function(e){e.stopPropagation()});
 f.addEventListener('pointerdown',function(e){start=[e.clientX,e.clientY];moved=false;f.setPointerCapture(e.pointerId)});
 f.addEventListener('pointermove',function(e){if(!start)return;if(Math.hypot(e.clientX-start[0],e.clientY-start[1])>6)moved=true;if(!moved)return;
-var b=m.getBoundingClientRect(),v=Math.max(b.width*.1,Math.min(b.width*.74,(b.right-e.clientX+b.bottom-e.clientY)));p.classList.add('drag');p.style.setProperty('--p',v+'px')});
-f.addEventListener('pointerup',function(){if(start&&moved)set(p.offsetWidth>m.offsetWidth*.35);start=null});
+var b=m.getBoundingClientRect(),k=matchMedia('(min-width:700px) and (min-aspect-ratio:1/1)').matches,v=Math.max(b.width*(k?.055:.1),Math.min(b.width*(k?.42:.74),(b.right-e.clientX+b.bottom-e.clientY)));p.classList.add('drag');p.style.setProperty('--p',v+'px')});
+f.addEventListener('pointerup',function(){if(start&&moved)set(p.offsetWidth>m.offsetWidth*.24);start=null});
 f.addEventListener('pointercancel',function(){start=null;set(false)});
 f.addEventListener('click',function(){if(!moved)set(!p.classList.contains('open'));moved=false});
 })();
